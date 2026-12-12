@@ -1,0 +1,3 @@
+[submodule "Scripts/Animation Exporter"]
+	path = Scripts/Animation Exporter
+	url = https://github.com/DCCStudios/HaxGameExporter.git

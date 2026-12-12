@@ -50,6 +50,7 @@ A comprehensive toolkit designed specifically for STALKER 2 modding workflows in
 
 
 ### Animation Exporter (Highly Recommended)
+- **Source**: the [Hax Game Exporter](https://github.com/DCCStudios/HaxGameExporter) has its own repository and is a git submodule at `Scripts/Animation Exporter`. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone. If you downloaded a ZIP, the installer downloads the exporter for you.
 - **Purpose**: Export animations with proper game-ready settings
 - **Features**:
   - Optimized export presets for STALKER 2

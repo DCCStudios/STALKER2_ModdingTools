@@ -542,6 +542,22 @@ global proc install_stalker2_toolkit_drag_drop()
     // Check for animation exporter installation
     int $animExporterInstalled = 0;
     string $animExporterPath = $scriptDir + "/Animation Exporter/InstallHaxGameExporter.py";
+
+    // The exporter has its own repository and is a git submodule here. A ZIP download of this toolkit does not
+    // contain a submodule's files, so fetch them when they are missing (Scripts/fetch_hax_exporter.py).
+    if (!`filetest -f $animExporterPath`) {
+        print("Animation Exporter files not found, downloading them...\n");
+        putenv "S2_TOOLKIT_SCRIPTS" $scriptDir;
+        python("import os, sys\n" +
+               "s2_dir = os.environ.get('S2_TOOLKIT_SCRIPTS', '')\n" +
+               "if s2_dir not in sys.path:\n" +
+               "    sys.path.append(s2_dir)\n" +
+               "try:\n" +
+               "    import fetch_hax_exporter\n" +
+               "    print(fetch_hax_exporter.fetch(os.path.join(s2_dir, 'Animation Exporter'))[1])\n" +
+               "except Exception as e:\n" +
+               "    print('Could not download the Animation Exporter: ' + str(e))");
+    }
     
     if (`filetest -f $animExporterPath`) {
         string $exporterMessage = "HIGHLY RECOMMENDED: Install Animation Exporter\n\n";
